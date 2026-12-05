@@ -20,3 +20,4 @@ DONNÉES ET LIMITES
 - Le stockage local du navigateur n'est pas un coffre-fort chiffré. Ne stocke pas de secrets ou de données bancaires sensibles.
 
 Pour une mise en production, prévoir HTTPS, règles RLS testées, politique de sauvegarde et vérification de sécurité.
+IRON HUB V1.1 - DEPLOYMENT UPDATE
