@@ -1,22 +1,31 @@
-IRON HUB V1.3 — MOBILE COMMAND
+IRON HUB V1.4 — CLOUD & COMPTES
 
-AMÉLIORATIONS
-- Navigation mobile fixée en bas de l'écran, défilable horizontalement.
-- Navigation PC conservée en barre latérale.
-- Élément actif automatiquement recentré dans le menu mobile.
-- Suppression du centrage vertical indésirable et réduction des grands espaces.
-- Cartes, formulaires, fichiers et listes adaptés aux écrans étroits.
-- Mentions de version corrigées en V1.3.
-- Cache PWA renouvelé.
+NOUVEAUTÉS
+- Configuration Supabase conservée sur l'appareil.
+- Session utilisateur restaurée au retour sur l'application.
+- Renouvellement du jeton via refresh_token.
+- Synchronisation manuelle vers le cloud et restauration avec confirmation.
+- Synchronisation automatique facultative après les modifications locales.
+- Sauvegarde locale maintenue comme fonctionnement prioritaire.
 
-INSTALLATION GITHUB
-1. Extraire cette archive.
-2. Dans le dépôt iron-hub, choisir Add file > Upload files.
-3. Envoyer les fichiers à la racine de la branche main et accepter le remplacement.
-4. Commit changes.
-5. Conserver GitHub Pages sur Deploy from a branch > main > /(root).
+CONFIGURATION REQUISE
+1. Crée un projet sur https://supabase.com/.
+2. Dans Project Settings > API, copie l'URL du projet et la clé publique anon/publishable.
+3. Dans SQL Editor, exécute le SQL affiché dans IRON HUB > Cloud & sécurité.
+4. Dans Authentication > URL Configuration, ajoute l'URL GitHub Pages comme Site URL et Redirect URL si demandé.
+5. Dans IRON HUB > Cloud & sécurité, colle l'URL et la clé publique, puis crée un compte ou connecte-toi.
+6. Clique d'abord sur « Envoyer vers le cloud » pour créer la première sauvegarde.
+7. Sur un autre appareil, saisis la même configuration, connecte-toi puis « Restaurer depuis le cloud ».
+8. Active ensuite la synchronisation automatique sur les appareils souhaités.
 
-IMPORTANT
-Cette mise à jour conserve les clés de stockage local et la structure des données de la V1.2. Ne clique pas sur Réinitialiser.
-Les données déjà enregistrées restent dans le stockage du navigateur sur cet appareil. Fais une exportation depuis Paramètres avant toute mise à jour majeure, par précaution.
-La synchronisation cloud n'est pas activée automatiquement : elle nécessite une configuration Supabase et des règles RLS correctement appliquées.
+SÉCURITÉ
+- Utilise uniquement la clé publique anon/publishable dans le navigateur.
+- N'utilise JAMAIS service_role ou une clé secrète dans cette application.
+- La table iron_hub_data doit avoir RLS activé et une politique limitant chaque ligne à auth.uid() = user_id.
+- Les jetons de session sont stockés dans le stockage local du navigateur pour permettre la reconnexion. Protège les appareils et déconnecte-toi sur les appareils partagés.
+- L'auto-sync est désactivée par défaut. Elle ne s'active qu'après connexion et reste réglable appareil par appareil.
+- Les fichiers stockés dans IRON FILES et les données de IndexedDB ne sont pas inclus dans le document JSON synchronisé dans cette version.
+- Fais une exportation locale avant toute restauration cloud : la restauration remplace les données structurées locales.
+
+DÉPLOIEMENT
+Remplace les fichiers du dépôt GitHub par ceux de cette archive, à la racine de main. Garde GitHub Pages sur main / (root).

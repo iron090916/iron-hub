@@ -1,7 +1,7 @@
 {
   "name": "IRON HUB",
   "short_name": "IRON HUB",
-  "description": "IRON HUB V1.3 — Navigation mobile et interface responsive",
+  "description": "IRON HUB V1.4 — Comptes et synchronisation cloud Supabase",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
