@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#070b14">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="iron-icon.svg" type="image/svg+xml">
-<title>IRON HUB V1.4</title>
+<title>IRON HUB V1.5</title>
 <style>
 :root{--bg:#070b14;--panel:#0d1524;--panel2:#101d31;--line:#1c3554;--blue:#168cff;--cyan:#37d5ff;--text:#eaf4ff;--muted:#8ca4bf;--red:#ff647c;--green:#42dfad;--shadow:0 12px 40px #0006}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#10345b 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
@@ -95,7 +95,7 @@ main{padding:26px clamp(16px,3vw,42px) 50px;max-width:1600px;width:100%;margin:a
   <button data-page="cloud"><span class="ico">☁</span> Cloud & sécurité</button>
   <button data-page="settings"><span class="ico">⚙</span> Paramètres</button>
  </nav>
- <div class="side-foot">IRON SYSTEMS · V1.4<br><span id="saveState">Stockage local activé</span></div>
+ <div class="side-foot">IRON SYSTEMS · V1.5<br><span id="saveState">Stockage local activé</span></div>
 </aside>
 <main>
  <header class="topbar"><div><div class="eyebrow">IRON NETWORK / HOME</div><h1 id="pageTitle">Centre de contrôle</h1></div><div class="status">● SYSTÈME OPÉRATIONNEL</div></header>
@@ -182,13 +182,31 @@ main{padding:26px clamp(16px,3vw,42px) 50px;max-width:1600px;width:100%;margin:a
  <section class="page" id="cloud">
   <div class="card"><h3>IRON CLOUD · Synchronisation multi-appareils</h3>
    <span class="tag">Connexion cloud à configurer</span>
-   <p>V1.4 ajoute la mémorisation de la configuration, la restauration de session, le renouvellement du jeton et la synchronisation automatique facultative. Il faut toujours créer ton propre projet Supabase et appliquer le SQL sécurisé ci-dessous.</p>
+   <p>V1.5 conserve la connexion Supabase V1.4 et ajoute un gestionnaire de sauvegardes locales, une protection avant restauration, un contrôle de connexion et un suivi de la dernière synchronisation.</p>
    <div class="formrow"><input id="cloudUrl" class="field" placeholder="URL du projet Supabase"></div>
    <div class="formrow"><input id="cloudKey" class="field" placeholder="Clé publique anon / publishable" autocomplete="off"></div>
    <div class="formrow"><input id="cloudEmail" class="field" type="email" placeholder="Adresse e-mail"></div>
    <div class="formrow"><input id="cloudPassword" class="field" type="password" placeholder="Mot de passe du compte"></div>
    <div class="row" style="flex-wrap:wrap"><button class="btn" id="cloudSignup">Créer un compte</button><button class="btn secondary" id="cloudLogin">Se connecter</button><button class="btn secondary" id="cloudSync">Envoyer vers le cloud</button><button class="btn secondary" id="cloudPull">Restaurer depuis le cloud</button><button class="btn danger small" id="cloudLogout">Déconnexion</button></div>
    <label class="row" style="gap:8px;align-items:center;margin-top:12px"><input id="cloudAutoSync" type="checkbox" style="width:auto"> <span>Activer la synchronisation automatique après chaque modification</span></label><p class="hint" id="cloudStatus">Non connecté. La clé publique est destinée au navigateur ; ne saisis jamais une clé service_role.</p>
+  </div>
+  <div class="card" style="margin-top:14px">
+   <h3>IRON BACKUP MANAGER · V1.5</h3>
+   <p class="muted">Crée des points de restauration sur cet appareil avant une opération importante. Les 15 dernières sauvegardes sont conservées dans le navigateur.</p>
+   <div class="row" style="flex-wrap:wrap">
+    <button class="btn" id="backupCreate">Créer une sauvegarde</button>
+    <button class="btn secondary" id="backupExport">Exporter la sauvegarde complète</button>
+    <label class="btn secondary" for="backupImportFile">Importer une sauvegarde</label>
+    <input id="backupImportFile" type="file" accept="application/json,.json" hidden>
+   </div>
+   <p class="hint" id="backupStatus">Aucune opération effectuée.</p>
+   <div id="backupList" class="list" style="margin-top:12px"></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+   <h3>Cloud Monitor · Diagnostic</h3>
+   <p class="muted">Vérifie l'accès à Supabase Auth et à la table privée IRON HUB sans modifier les données.</p>
+   <div class="row" style="flex-wrap:wrap"><button class="btn secondary" id="cloudHealth">Tester la connexion</button><span class="tag" id="cloudHealthBadge">Diagnostic non lancé</span></div>
+   <p class="hint" id="cloudLastSync">Dernière synchronisation : inconnue sur cet appareil.</p>
   </div>
   <div class="card" style="margin-top:14px"><h3>Configuration de la base de données</h3><p class="muted">Dans Supabase → SQL Editor, exécute ce SQL pour créer une table privée par utilisateur :</p>
    <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#07101c;padding:12px;border-radius:9px;color:#b8d9f7;font-size:12px">create table if not exists public.iron_hub_data (
@@ -203,16 +221,16 @@ on public.iron_hub_data for all
 to authenticated
 using (auth.uid() = user_id)
 with check (auth.uid() = user_id);</pre>
-   <p class="hint">La synchronisation V1.4 utilise un document JSON unique par compte. Active la synchronisation automatique uniquement après avoir vérifié que la sauvegarde cloud contient les bonnes données. Pour une utilisation familiale multi-comptes, il faudra concevoir des espaces partagés et des permissions distinctes.</p>
+   <p class="hint">La synchronisation V1.5 utilise un document JSON unique par compte. Active la synchronisation automatique uniquement après avoir vérifié que la sauvegarde cloud contient les bonnes données. Pour une utilisation familiale multi-comptes, il faudra concevoir des espaces partagés et des permissions distinctes.</p>
   </div>
   <div class="card" style="margin-top:14px"><h3>Protection et limites</h3><p class="muted">L'authentification cloud utilise Supabase Auth. Sans configuration serveur, aucun vrai compte ni verrouillage sécurisé ne peut être garanti par une page HTML locale. Ne stocke pas de mots de passe, coordonnées bancaires ou documents sensibles dans un espace non configuré.</p></div>
  </section>
 
  <section class="page" id="settings">
   <div class="card"><h3>Paramètres généraux</h3><div class="row between" style="margin:14px 0"><div><b>Identité</b><div class="muted" style="font-size:12px">Nom affiché sur le tableau de bord</div></div><input id="userName" class="field" style="max-width:210px" placeholder="Utilisateur"></div><div class="row between" style="margin:14px 0"><div><b>Thème</b><div class="muted" style="font-size:12px">Interface IRON noir et bleu</div></div><span class="tag">IRON DARK</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><button class="btn secondary" id="exportBtn">Exporter mes données</button><label class="btn secondary" for="importFile">Importer une sauvegarde</label><input id="importFile" type="file" accept="application/json" hidden><button class="btn danger" id="resetBtn">Réinitialiser</button></div><p class="muted" style="font-size:12px">Export conseillé régulièrement. La réinitialisation efface les données locales de cette application sur cet appareil.</p></div>
-  <div class="card" style="margin-top:14px"><h3>À propos</h3><p><b>IRON HUB V1.4</b> — Centre de contrôle personnel.</p><p class="muted">Application web responsive. Les données restent locales tant que la synchronisation cloud n’est pas configurée.</p></div>
+  <div class="card" style="margin-top:14px"><h3>À propos</h3><p><b>IRON HUB V1.5</b> — Centre de contrôle personnel.</p><p class="muted">Application web responsive. Les données restent locales tant que la synchronisation cloud n’est pas configurée.</p></div>
  </section>
- <div class="footer">IRON HUB V1.4 · BUILT FOR YOUR DIGITAL WORKSPACE</div>
+ <div class="footer">IRON HUB V1.5 · BUILT FOR YOUR DIGITAL WORKSPACE</div>
 </main></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -289,9 +307,11 @@ function addBubble(who,msg){let el=document.createElement('div');el.className='b
 document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();let q=document.getElementById('chatInput').value.trim();if(!q)return;addBubble('user',q);addBubble('ai',assistantReply(q));e.target.reset()});
 document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{let q=b.dataset.prompt;addBubble('user',q);addBubble('ai',assistantReply(q))}));
 
-// IRON CLOUD V1.4 — Supabase Auth, persisted configuration/session, optional autosync.
-const CLOUD_CFG_KEY='iron_hub_cloud_config_v14';
-const CLOUD_SESSION_KEY='iron_hub_cloud_session_v14';
+// IRON CLOUD V1.5 — Supabase Auth, persisted configuration/session, optional autosync.
+const CLOUD_CFG_KEY='iron_hub_cloud_config_v14'; // compatible V1.4
+const CLOUD_SESSION_KEY='iron_hub_cloud_session_v14'; // compatible V1.4
+const BACKUP_KEY='iron_hub_backups_v15';
+const CLOUD_LAST_SYNC_KEY='iron_hub_cloud_last_sync_v15';
 let cloudSession=null;
 let cloudSyncTimer=null;
 let cloudBusy=false;
@@ -366,13 +386,24 @@ async function pushCloud(silent=false){
   if(!cloudSession?.user?.id) throw Error('Connecte-toi d’abord.');
   cloudBusy=true;
   try{
+    const rows=await cloudRequest('/rest/v1/iron_hub_data?select=updated_at&user_id=eq.'+encodeURIComponent(cloudSession.user.id),{method:'GET'});
+    const remote=rows?.[0]?.updated_at||null;
+    const known=localStorage.getItem(CLOUD_LAST_SYNC_KEY);
+    if(remote && (!known || new Date(remote).getTime()>new Date(known).getTime()+1500)){
+      if(silent) throw Error('Une version cloud plus récente existe. Ouvre IRON BACKUP MANAGER puis restaure le cloud avant de continuer.');
+      if(!confirm('Une sauvegarde cloud existe et peut être plus récente que cet appareil. Créer une sauvegarde locale puis remplacer le cloud ?')) return;
+      createLocalBackup('Avant remplacement du cloud');
+    }
     const payload=cloudPayload();
+    const stamp=new Date().toISOString();
     await cloudRequest('/rest/v1/iron_hub_data?on_conflict=user_id',{
       method:'POST',
       headers:{Prefer:'resolution=merge-duplicates,return=minimal'},
-      body:JSON.stringify({user_id:cloudSession.user.id,payload,updated_at:new Date().toISOString()})
+      body:JSON.stringify({user_id:cloudSession.user.id,payload,updated_at:stamp})
     });
-    if(!silent) cloudMsg('Sauvegarde cloud envoyée.');
+    localStorage.setItem(CLOUD_LAST_SYNC_KEY,stamp);
+    updateCloudLastSync(stamp);
+    if(!silent) cloudMsg('Sauvegarde cloud envoyée. Version locale protégée.');
     else cloudMsg('Synchronisation automatique effectuée.');
   }finally{cloudBusy=false;}
 }
@@ -386,6 +417,69 @@ function setCloudSession(r){
   const email=r?.user?.email||'compte connecté';
   cloudMsg(r?.access_token?'Connecté : '+email+'. Session mémorisée sur cet appareil.':'Session reçue.');
 }
+function getLocalBackups(){
+  try{return JSON.parse(localStorage.getItem(BACKUP_KEY)||'[]')}catch(e){return []}
+}
+function setLocalBackups(items){localStorage.setItem(BACKUP_KEY,JSON.stringify(items.slice(0,15)));renderBackupList()}
+function createLocalBackup(label='Sauvegarde manuelle'){
+  const item={id:Date.now(),label,created_at:new Date().toISOString(),payload:JSON.parse(JSON.stringify(data))};
+  const items=getLocalBackups();items.unshift(item);setLocalBackups(items);
+  const el=document.getElementById('backupStatus');if(el)el.textContent='Sauvegarde créée : '+new Date(item.created_at).toLocaleString('fr-FR');
+  return item;
+}
+function downloadJson(filename,obj){
+  const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function renderBackupList(){
+  const el=document.getElementById('backupList');if(!el)return;
+  const items=getLocalBackups();
+  el.innerHTML=items.length?items.map(x=>`<div class="item"><span class="grow"><b>${esc(x.label)}</b><br><small class="muted">${new Date(x.created_at).toLocaleString('fr-FR')}</small></span><button class="btn secondary small" data-backup-restore="${x.id}">Restaurer</button><button class="btn secondary small" data-backup-export="${x.id}">Exporter</button></div>`).join(''):'<div class="empty">Aucune sauvegarde locale enregistrée.</div>';
+}
+function updateCloudLastSync(stamp){
+  const el=document.getElementById('cloudLastSync');if(el)el.textContent='Dernière synchronisation connue : '+(stamp?new Date(stamp).toLocaleString('fr-FR'):'inconnue');
+}
+document.getElementById('backupCreate').addEventListener('click',()=>{
+  try{createLocalBackup();}catch(e){document.getElementById('backupStatus').textContent='Sauvegarde impossible : '+e.message;}
+});
+document.getElementById('backupExport').addEventListener('click',()=>{
+  downloadJson('IRON-HUB-V1.5-backup-'+new Date().toISOString().slice(0,10)+'.json',{format:'iron-hub-backup-v1.5',created_at:new Date().toISOString(),payload:data});
+});
+document.getElementById('backupImportFile').addEventListener('change',async e=>{
+  const f=e.target.files?.[0];if(!f)return;
+  try{
+    const obj=JSON.parse(await f.text()),payload=obj.payload||obj;
+    if(!payload||!Array.isArray(payload.tasks)||!Array.isArray(payload.projects)||!Array.isArray(payload.budget))throw Error('Structure de sauvegarde non reconnue.');
+    createLocalBackup('Avant import de fichier');
+    data={...defaults,...payload,reminders:Array.isArray(payload.reminders)?payload.reminders:[]};
+    save();notes.value=data.notes||'';document.getElementById('userName').value=data.userName||'';
+    render();renderReminders();document.getElementById('backupStatus').textContent='Sauvegarde importée. Vérifie les données.';
+  }catch(err){document.getElementById('backupStatus').textContent='Import impossible : '+err.message;}
+  e.target.value='';
+});
+document.addEventListener('click',e=>{
+  const restore=e.target.closest('[data-backup-restore]');
+  if(restore){
+    const item=getLocalBackups().find(x=>String(x.id)===restore.dataset.backupRestore);if(!item)return;
+    if(!confirm('Remplacer les données actuelles par cette sauvegarde locale ? Une copie de sécurité sera créée avant.'))return;
+    createLocalBackup('Avant restauration locale');
+    data={...defaults,...item.payload,reminders:Array.isArray(item.payload.reminders)?item.payload.reminders:[]};
+    save();notes.value=data.notes||'';document.getElementById('userName').value=data.userName||'';
+    render();renderReminders();document.getElementById('backupStatus').textContent='Sauvegarde locale restaurée.';
+  }
+  const exp=e.target.closest('[data-backup-export]');
+  if(exp){const item=getLocalBackups().find(x=>String(x.id)===exp.dataset.backupExport);if(item)downloadJson('IRON-HUB-backup-'+item.id+'.json',{format:'iron-hub-backup-v1.5',...item});}
+});
+document.getElementById('cloudHealth').addEventListener('click',async()=>{
+  const badge=document.getElementById('cloudHealthBadge');badge.textContent='Test en cours…';
+  try{
+    if(!cloudSession?.access_token)throw Error('Aucune session active. Connecte-toi.');
+    await cloudRequest('/auth/v1/user',{method:'GET'});
+    await cloudRequest('/rest/v1/iron_hub_data?select=user_id,updated_at&limit=1',{method:'GET'});
+    badge.textContent='Auth + base accessibles';cloudMsg('Diagnostic réussi : authentification et table accessibles.');
+  }catch(e){badge.textContent='Échec du diagnostic';cloudMsg('Diagnostic : '+e.message);}
+});
 async function restoreCloudSession(){
   loadCloudConfig();
   try{
@@ -437,7 +531,10 @@ document.getElementById('cloudPull').addEventListener('click',async()=>{
     if(!rows?.length) throw Error('Aucune sauvegarde cloud trouvée pour ce compte.');
     const stamp=new Date(rows[0].updated_at).toLocaleString('fr-FR');
     if(!confirm('Remplacer les données locales de cet appareil par la sauvegarde cloud du '+stamp+' ?')) return;
+    createLocalBackup('Avant restauration cloud');
     data={...defaults,...rows[0].payload,reminders:Array.isArray(rows[0].payload.reminders)?rows[0].payload.reminders:[]};
+    localStorage.setItem(CLOUD_LAST_SYNC_KEY,rows[0].updated_at);
+    updateCloudLastSync(rows[0].updated_at);
     save();
     notes.value=data.notes||'';
     document.getElementById('userName').value=data.userName||'';
@@ -452,8 +549,9 @@ document.getElementById('cloudLogout').addEventListener('click',async()=>{
   cloudMsg('Déconnecté de ce compte sur cet appareil.');
 });
 restoreCloudSession();
-
 render();
+renderBackupList();
+updateCloudLastSync(localStorage.getItem(CLOUD_LAST_SYNC_KEY));
 </script>
 <script>
 if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}

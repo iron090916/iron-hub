@@ -1,4 +1,4 @@
-IRON HUB V1.4 — CLOUD & COMPTES
+IRON HUB V1.5 — CLOUD & COMPTES
 
 NOUVEAUTÉS
 - Configuration Supabase conservée sur l'appareil.
@@ -29,3 +29,5 @@ SÉCURITÉ
 
 DÉPLOIEMENT
 Remplace les fichiers du dépôt GitHub par ceux de cette archive, à la racine de main. Garde GitHub Pages sur main / (root).
+
+V1.5 : gestionnaire de sauvegardes locales (15 points), export/import JSON, sauvegarde automatique avant restauration, diagnostic Auth + table Supabase et garde-fou contre l'écrasement automatique d'une version cloud plus récente.
