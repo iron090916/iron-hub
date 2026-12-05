@@ -1,23 +1,12 @@
-IRON HUB V1.1 — PACK WEB
+IRON HUB V1.2 — INTERFACE MOBILE OPTIMISÉE
 
-CONTENU
-- index.html : application
-- manifest.webmanifest : paramètres d'installation PWA
-- sw.js : cache hors connexion
-- iron-icon.svg : icône
+- Navigation compacte en haut sur téléphone et tablette.
+- Le menu est défilable horizontalement.
+- Cartes, tableaux de bord et formulaires adaptés aux écrans étroits.
+- Cache PWA versionné.
 
-DÉMARRAGE
-Pour tester rapidement, ouvre index.html dans un navigateur. Les modules locaux (tâches, notes, budget, projets, fichiers) fonctionnent sans serveur.
-Pour installer comme PWA et activer le cache hors connexion, héberge le dossier sur un site HTTPS (ou lance un serveur local).
+DÉPLOIEMENT
+Remplace les fichiers du dépôt GitHub par ceux de cette archive, à la racine de main. Conserve GitHub Pages sur Deploy from a branch / main / (root). Après publication, recharge le site. Si l'ancienne version reste visible, ferme l'onglet puis vide les données/cache du site dans Chrome.
 
-DONNÉES ET LIMITES
-- Tâches, notes, budget, projets et rappels : stockage local du navigateur.
-- Fichiers : IndexedDB local au navigateur.
-- Notifications : vérifiées lorsque l'application est ouverte. Les notifications push en arrière-plan demandent un serveur push.
-- IRON AI : assistant local à réponses prédéfinies/contextuelles, pas un modèle génératif.
-- IRON CLOUD : intégration Supabase préparée. Crée un projet, active Auth, exécute le SQL présent dans l'écran Cloud & sécurité, puis renseigne URL et clé publique. N'utilise jamais la clé service_role dans le navigateur.
-- La synchronisation cloud actuelle est une sauvegarde JSON manuelle par compte, pas une synchronisation temps réel ni une fusion multi-appareils.
-- Le stockage local du navigateur n'est pas un coffre-fort chiffré. Ne stocke pas de secrets ou de données bancaires sensibles.
-
-Pour une mise en production, prévoir HTTPS, règles RLS testées, politique de sauvegarde et vérification de sécurité.
-IRON HUB V1.1 - DEPLOYMENT UPDATE
+LIMITES
+Les tâches, notes, budget, projets, rappels et fichiers sont enregistrés localement dans le navigateur. La synchronisation cloud n'est pas activée. IRON AI reste un assistant local à réponses contextuelles.

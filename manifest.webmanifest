@@ -1,7 +1,7 @@
 {
   "name": "IRON HUB",
   "short_name": "IRON HUB",
-  "description": "Centre de contrôle personnel IRON",
+  "description": "IRON HUB V1.2 — Centre de contrôle personnel responsive",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
